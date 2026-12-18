@@ -10,7 +10,7 @@ from typing import Any
 import aiosqlite
 import discord
 
-from .config import DATABASE_PATH, LEGACY_PREFIXES, LEGACY_TICKETS_FILE, TICKET_CATEGORY_ID, TICKET_TYPES
+from .config import DATABASE_PATH, LEGACY_PREFIXES, LEGACY_TICKETS_FILE, TICKET_CATEGORY_ID
 
 logger = logging.getLogger("aegis.database")
 
@@ -299,7 +299,7 @@ class TicketDatabase:
                 if owner is None:
                     owner = await self._resolve_channel_owner(guild, channel, bot_user_id)
                 if owner is not None:
-                    observed_status = "closed" if not channel.permissions_for(owner).send_messages else "open"
+                    observed_status = "closed" if channel.overwrites_for(owner).send_messages is False else "open"
                     if observed_status != record["status"]:
                         await self.set_status(channel.id, observed_status)
                 continue
