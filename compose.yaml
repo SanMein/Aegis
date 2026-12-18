@@ -1,0 +1,15 @@
+services:
+  aegis:
+    build: .
+    container_name: aegis
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      DATA_DIR: /app/data
+      DATABASE_PATH: /app/data/aegis.sqlite3
+    volumes:
+      - aegis_data:/app/data
+
+volumes:
+  aegis_data:
