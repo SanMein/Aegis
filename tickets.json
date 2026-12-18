@@ -1,0 +1,94 @@
+{
+    "count": 26,
+    "last_reset": "2026-10-01",
+    "tickets": [
+        {
+            "user_id": "653879232782401536",
+            "user_name": "kidozut",
+            "ticket_type": "suggestion",
+            "created_at": "2026-10-01 22:46:10",
+            "channel_name": "💡・идея-kidozut",
+            "channel_id": "1555350141865566238"
+        },
+        {
+            "user_id": "772141936038772826",
+            "user_name": "lalakolame",
+            "ticket_type": "application",
+            "created_at": "2026-11-11 07:12:20",
+            "channel_name": "📑・заявление-lalakolame-2",
+            "channel_id": "1569973036181102646"
+        },
+        {
+            "user_id": "832704883408502797",
+            "user_name": ".s_sof.",
+            "ticket_type": "suggestion",
+            "created_at": "2026-11-11 08:48:53",
+            "channel_name": "💡・идея-.s_sof.",
+            "channel_id": "1569997332865622036"
+        },
+        {
+            "user_id": "1192526661737001074",
+            "user_name": "ikoyoha",
+            "ticket_type": "diplomacy",
+            "created_at": "2026-11-12 17:33:55",
+            "channel_name": "🤝・дипломатия-ikoyoha",
+            "channel_id": "1570491848634540226"
+        },
+        {
+            "user_id": "757947497107816569",
+            "user_name": "agushka",
+            "ticket_type": "application",
+            "created_at": "2026-11-23 19:29:22",
+            "channel_name": "📑・заявление-agushka",
+            "channel_id": "1574507168445767683"
+        },
+        {
+            "user_id": "1086319338371428372",
+            "user_name": "edward.mi",
+            "ticket_type": "admin_complaint",
+            "created_at": "2026-12-06 00:23:47",
+            "channel_name": "🛡・а-жалоба-edward.mi",
+            "channel_id": "1578929918295674960"
+        },
+        {
+            "user_id": "1086319338371428372",
+            "user_name": "edward.mi",
+            "ticket_type": "op_complaint",
+            "created_at": "2026-12-06 00:23:48",
+            "channel_name": "👤・о-жалоба-edward.mi",
+            "channel_id": "1578929922443845683"
+        },
+        {
+            "user_id": "1086319338371428372",
+            "user_name": "edward.mi",
+            "ticket_type": "application",
+            "created_at": "2026-12-06 00:23:51",
+            "channel_name": "📑・заявление-edward.mi",
+            "channel_id": "1578929932342394900"
+        },
+        {
+            "user_id": "1086319338371428372",
+            "user_name": "edward.mi",
+            "ticket_type": "suggestion",
+            "created_at": "2026-12-06 00:23:52",
+            "channel_name": "💡・идея-edward.mi",
+            "channel_id": "1578929938638184530"
+        },
+        {
+            "user_id": "1086319338371428372",
+            "user_name": "edward.mi",
+            "ticket_type": "registration",
+            "created_at": "2026-12-06 00:23:53",
+            "channel_name": "📝・регистрация-edward.mi",
+            "channel_id": "1578929944074133635"
+        },
+        {
+            "user_id": "1086319338371428372",
+            "user_name": "edward.mi",
+            "ticket_type": "diplomacy",
+            "created_at": "2026-12-06 00:23:55",
+            "channel_name": "🤝・дипломатия-edward.mi",
+            "channel_id": "1578929949186724061"
+        }
+    ]
+}
