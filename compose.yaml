@@ -1,7 +1,7 @@
 services:
-  aegis:
+  verna:
     build: .
-    container_name: aegis
+    container_name: verna
     restart: unless-stopped
     env_file:
       - .env

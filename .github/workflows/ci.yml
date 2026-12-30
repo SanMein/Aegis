@@ -1,0 +1,29 @@
+name: Проверка Verna
+
+on:
+  push:
+    branches:
+      - "**"
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - name: Установка зависимостей
+        run: python -m pip install -r requirements.txt ruff
+      - name: Проверка синтаксиса
+        run: python -m compileall -q main.py verna tests
+      - name: Проверка Ruff
+        run: ruff check main.py verna tests
+      - name: Тесты
+        run: python -m unittest discover -s tests -v
+      - name: Проверка импорта
+        run: python -c "import main; import verna.bot; print('Verna import OK')"

@@ -6,7 +6,7 @@ import unittest
 from datetime import datetime, timezone
 from pathlib import Path
 
-from aegis.database import TicketDatabase
+from verna.database import TicketDatabase
 
 
 class TicketDatabaseTests(unittest.IsolatedAsyncioTestCase):

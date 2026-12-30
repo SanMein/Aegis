@@ -12,7 +12,7 @@ import discord
 
 from .config import DATABASE_PATH, LEGACY_PREFIXES, LEGACY_TICKETS_FILE, TICKET_CATEGORY_ID
 
-logger = logging.getLogger("aegis.database")
+logger = logging.getLogger("verna.database")
 
 
 def utc_now() -> str:
@@ -256,7 +256,7 @@ class TicketDatabase:
     ) -> discord.Member | None:
         owner_id: int | None = None
         topic_parts = [part.strip() for part in (channel.topic or "").split("|")]
-        if len(topic_parts) >= 3 and topic_parts[0] == "Aegis":
+        if len(topic_parts) >= 3 and topic_parts[0] in {"Aegis", "Verna"}:
             try:
                 owner_id = int(topic_parts[2])
             except ValueError:
@@ -305,7 +305,7 @@ class TicketDatabase:
                 continue
             topic_parts = [part.strip() for part in (channel.topic or "").split("|")]
             ticket_type = None
-            if len(topic_parts) >= 2 and topic_parts[0] == "Aegis" and topic_parts[1] in TICKET_TYPES:
+            if len(topic_parts) >= 2 and topic_parts[0] in {"Aegis", "Verna"} and topic_parts[1] in TICKET_TYPES:
                 ticket_type = topic_parts[1]
             if ticket_type is None:
                 ticket_type = next(
