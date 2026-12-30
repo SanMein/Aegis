@@ -15,6 +15,11 @@ RUN python -m pip install --upgrade pip && \
 COPY main.py .
 COPY verna ./verna
 
+RUN echo "VERNA PACKAGE" \
+    && find /app/verna -maxdepth 3 -type f -print \
+    && echo "IMPORT CHECK" \
+    && python -c "import sys; sys.path.insert(0, '/app'); import verna.bot; print('IMPORT OK')"
+
 RUN useradd --system --uid 10001 --create-home verna && \
     mkdir -p /app/data && \
     chown -R verna:verna /app
