@@ -3,7 +3,7 @@ from __future__ import annotations
 import asyncio
 import io
 import logging
-from datetime import datetime, timezone
+from datetime import timezone
 from typing import Any
 
 import discord
@@ -102,8 +102,6 @@ async def create_ticket(
             ephemeral=True,
         )
         return
-
-    from .views import TicketControlLayoutView
 
     ticket_data = TICKET_TYPES[ticket_type]
     user = interaction.user
