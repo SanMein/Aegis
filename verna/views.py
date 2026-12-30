@@ -973,25 +973,35 @@ async def publish_review(interaction: discord.Interaction, draft: ReviewDraft) -
         + "\n\n".join(narrative_lines)
     )
 
+    combined_part = f"{first_part}\n\n{second_part}"
+    if len(f"# Анонимная рецензия\n\n{combined_part}") <= 4000:
+        review_views = [
+            build_v2_view(
+                "Анонимная рецензия",
+                combined_part,
+                accent_color=0x9B59B6,
+            )
+        ]
+    else:
+        review_views = [
+            build_v2_view(
+                "Анонимная рецензия",
+                first_part,
+                accent_color=0x9B59B6,
+            ),
+            build_v2_view(
+                "Анонимная рецензия · общие выводы",
+                second_part,
+                accent_color=0x9B59B6,
+            ),
+        ]
+
     try:
-        first_view = build_v2_view(
-            "Анонимная рецензия",
-            first_part,
-            accent_color=0x9B59B6,
-        )
-        second_view = build_v2_view(
-            "Анонимная рецензия · общие выводы",
-            second_part,
-            accent_color=0x9B59B6,
-        )
-        await channel.send(
-            view=first_view,
-            allowed_mentions=discord.AllowedMentions.none(),
-        )
-        await channel.send(
-            view=second_view,
-            allowed_mentions=discord.AllowedMentions.none(),
-        )
+        for review_view in review_views:
+            await channel.send(
+                view=review_view,
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
     except (discord.HTTPException, ValueError):
         logger.exception("Не удалось опубликовать анонимную рецензию")
         await interaction.response.send_message(
