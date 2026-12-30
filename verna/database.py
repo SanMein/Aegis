@@ -10,7 +10,7 @@ from typing import Any
 import aiosqlite
 import discord
 
-from .config import DATABASE_PATH, LEGACY_PREFIXES, LEGACY_TICKETS_FILE, TICKET_CATEGORY_ID
+from .config import DATABASE_PATH, LEGACY_PREFIXES, LEGACY_TICKETS_FILE, TICKET_CATEGORY_ID, TICKET_TYPES
 
 logger = logging.getLogger("verna.database")
 
