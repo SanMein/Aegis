@@ -986,7 +986,7 @@ async def publish_review(interaction: discord.Interaction, draft: ReviewDraft) -
             view=second_view,
             allowed_mentions=discord.AllowedMentions.none(),
         )
-    except discord.HTTPException:
+    except (discord.HTTPException, ValueError):
         logger.exception("Не удалось опубликовать анонимную рецензию")
         await interaction.response.send_message(
             view=build_v2_view(
