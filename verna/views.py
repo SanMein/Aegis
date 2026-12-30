@@ -8,7 +8,6 @@ from dataclasses import dataclass, field
 import discord
 
 from .config import (
-    DEFAULT_THUMBNAIL,
     MSF_ROLE_ID,
     REVIEW_SUBMISSION_CHANNEL_ID,
     TICKET_TYPES,
@@ -727,7 +726,7 @@ REVIEW_CATEGORIES = (
     {
         "key": "resources",
         "title": "Доступность документов и внутренних систем",
-        "prompt": "Оцените доступность документов, баз данных, инструкций и внутренних систем (1 — низкая, 5 — высокая).",
+        "prompt": "Оцените доступность документов, баз данных и инструкций (1 — низкая, 5 — высокая).",
         "comment_label": "Критические недостатки",
         "comment_limit": 256,
     },
