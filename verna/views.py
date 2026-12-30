@@ -8,6 +8,7 @@ from dataclasses import dataclass, field
 import discord
 
 from .config import (
+    GUILD_ID,
     MSF_ROLE_ID,
     REVIEW_SUBMISSION_CHANNEL_ID,
     TICKET_TYPES,
@@ -914,6 +915,12 @@ class ReviewNarrativeModal(discord.ui.Modal):
 
 
 async def publish_review(interaction: discord.Interaction, draft: ReviewDraft) -> None:
+    if interaction.guild_id != GUILD_ID:
+        await interaction.response.send_message(
+            view=build_v2_view("Рецензия не опубликована", "Форма доступна только на рабочем сервере."),
+            ephemeral=True,
+        )
+        return
     channel = interaction.client.get_channel(REVIEW_SUBMISSION_CHANNEL_ID)
     if not isinstance(channel, discord.TextChannel):
         try:
@@ -961,20 +968,22 @@ async def publish_review(interaction: discord.Interaction, draft: ReviewDraft) -
     )
 
     try:
+        first_view = build_v2_view(
+            "Анонимная рецензия",
+            first_part,
+            accent_color=0x9B59B6,
+        )
+        second_view = build_v2_view(
+            "Анонимная рецензия · общие выводы",
+            second_part,
+            accent_color=0x9B59B6,
+        )
         await channel.send(
-            view=build_v2_view(
-                "Анонимная рецензия",
-                first_part,
-                accent_color=0x9B59B6,
-            ),
+            view=first_view,
             allowed_mentions=discord.AllowedMentions.none(),
         )
         await channel.send(
-            view=build_v2_view(
-                "Анонимная рецензия · общие выводы",
-                second_part,
-                accent_color=0x9B59B6,
-            ),
+            view=second_view,
             allowed_mentions=discord.AllowedMentions.none(),
         )
     except discord.HTTPException:
@@ -1004,6 +1013,12 @@ class ReviewPanelLayoutView(discord.ui.LayoutView):
         super().__init__(timeout=None)
 
         async def open_review(interaction: discord.Interaction) -> None:
+            if interaction.guild_id != GUILD_ID:
+                await interaction.response.send_message(
+                    view=build_v2_view("Рецензия недоступна", "Форма доступна только на рабочем сервере."),
+                    ephemeral=True,
+                )
+                return
             draft = ReviewDraft(owner_id=interaction.user.id)
             await interaction.response.send_modal(ReviewRatingModal(draft, 0))
 
