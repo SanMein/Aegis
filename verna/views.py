@@ -480,6 +480,12 @@ class ClosedTicketLayoutView(discord.ui.LayoutView):
                     ephemeral=True,
                 )
                 return
+            if ticket["status"] != "closed":
+                await interaction.response.send_message(
+                    view=build_v2_view("Обращение уже открыто", "Повторное открытие не требуется."),
+                    ephemeral=True,
+                )
+                return
             channel = interaction.channel
             guild = interaction.guild
             if not isinstance(channel, discord.TextChannel) or guild is None:
@@ -1137,6 +1143,12 @@ class LegacyTicketView(discord.ui.View):
                 ephemeral=True,
             )
             return
+        if ticket["status"] != "closed":
+            await interaction.response.send_message(
+                view=build_v2_view("Обращение уже открыто", "Повторное открытие не требуется."),
+                ephemeral=True,
+            )
+            return
         channel = interaction.channel
         guild = interaction.guild
         if not isinstance(channel, discord.TextChannel) or guild is None:
@@ -1163,17 +1175,37 @@ class LegacyTicketView(discord.ui.View):
             if role is not None:
                 await channel.set_permissions(role, overwrite=None)
         await database.set_status(channel.id, "open")
-        await channel.send(
-            view=TicketControlLayoutView(
-                "Обращение открыто",
-                "Обращение вновь доступно для обсуждения.",
-            ),
-            allowed_mentions=discord.AllowedMentions.none(),
-        )
-        await interaction.response.send_message(
-            view=build_v2_view("Обращение открыто", "В канал отправлены обновлённые элементы управления."),
-            ephemeral=True,
-        )
+        try:
+            await interaction.response.edit_message(
+                content=None,
+                embeds=[],
+                attachments=[],
+                view=TicketControlLayoutView(
+                    "Обращение открыто",
+                    "Обращение вновь доступно для обсуждения.",
+                ),
+                allowed_mentions=discord.AllowedMentions.none(),
+            )
+        except discord.HTTPException:
+            logger.exception("Не удалось обновить панель закрытого обращения %s", channel.id)
+            if interaction.response.is_done():
+                await interaction.followup.send(
+                    view=build_v2_view(
+                        "Обращение открыто",
+                        "Статус изменён, но не удалось обновить прежнюю панель. Обратитесь к администратору.",
+                        accent_color=0xC58B35,
+                    ),
+                    ephemeral=True,
+                )
+            else:
+                await interaction.response.send_message(
+                    view=build_v2_view(
+                        "Обращение открыто",
+                        "Статус изменён, но не удалось обновить прежнюю панель. Обратитесь к администратору.",
+                        accent_color=0xC58B35,
+                    ),
+                    ephemeral=True,
+                )
 
     async def _log(self, interaction: discord.Interaction) -> None:
         if not is_admin(interaction.user):
