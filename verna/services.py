@@ -366,12 +366,6 @@ async def close_ticket(interaction: discord.Interaction, ticket: dict[str, Any])
                 allowed_mentions=discord.AllowedMentions(roles=[role]),
             )
 
-    if interaction.message is not None:
-        try:
-            await interaction.message.edit(view=None)
-        except discord.HTTPException:
-            pass
-
     await interaction.followup.send(
         view=build_v2_view("Обращение закрыто", "Автор может открыть его повторно. Администратор может получить транскрипт или удалить канал."),
         ephemeral=True,
